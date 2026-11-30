@@ -148,7 +148,7 @@
   --color-sg-silver: #c0c0c0;
   --color-sg-moon: #ffd878;
   --color-sg-accent: #ffb74d;
-  --color-sg-scrim: rgb(0 0 0 / 80%);
+  --color-sg-scrim: rgb(229 228 226 / 8%);
 
   --color-sg-surface-1: rgb(229 228 226 / 4%);
   --color-sg-surface-2: rgb(229 228 226 / 7%);
@@ -324,6 +324,25 @@
   /* Accent hairline used to separate "trusted" callouts from neutral cards. */
   .sg-rule-amber {
     background-image: linear-gradient(90deg, var(--color-sg-accent), rgb(255 183 77 / 0%));
+  }
+
+  [data-product-promise][data-promise-state='waiting'] .sg-promise-word {
+    opacity: 0.32;
+  }
+
+  [data-product-promise][data-promise-state='visible'] .sg-promise-word {
+    opacity: 1;
+  }
+
+  .sg-promise-word {
+    transition: opacity 650ms var(--ease-out-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-promise-word {
+    opacity: 1 !important;
+    transition: none !important;
   }
 }
 

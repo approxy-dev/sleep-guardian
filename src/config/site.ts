@@ -79,10 +79,7 @@ export const siteConfig = {
   /** Absolute download link, or `null` when the release is not published yet. */
   downloadUrl,
 
-  /** Product facts. `null` renders nothing. */
-  appVersion: '1.10.3',
-  fileName: 'SleepGuardianSetup_1.10.3.exe',
-  fileSize: '125 MB',
+  /** Product compatibility. `null` renders nothing. */
   supportedOS: 'Windows 10 or later, 64-bit',
 
   /** OpenGraph / theme colour — the app's own icon backing colour. */
@@ -103,8 +100,7 @@ export const downloadHref: string | null = siteConfig.downloadUrl;
 export const requestBuildHref = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(
   'SleepGuardian download link',
 )}&body=${encodeURIComponent(
-  'Hi,\n\nI would like a download link for SleepGuardian ' +
-    `(version ${siteConfig.appVersion ?? 'current'}).\n\nWhat I run: Windows `,
+  'Hi,\n\nI would like a download link for SleepGuardian.\n\nWhat I run: Windows ',
 )}`;
 
 /** Anchors exposed in the header and used by the landing page. */

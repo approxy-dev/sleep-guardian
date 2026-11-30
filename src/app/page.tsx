@@ -7,6 +7,7 @@ import { GraceHour } from '@/components/sections/GraceHour';
 import { Hero } from '@/components/sections/Hero';
 import { HowItWorks } from '@/components/sections/HowItWorks';
 import { Problem } from '@/components/sections/Problem';
+import { ProductPromise } from '@/components/sections/ProductPromise';
 import { WhoItsFor } from '@/components/sections/WhoItsFor';
 import { landingPageJsonLd } from '@/lib/jsonld';
 
@@ -23,6 +24,7 @@ export default function LandingPage() {
       <Problem />
       <HowItWorks />
       <Features />
+      <ProductPromise />
       <GraceHour />
       <Expectations />
       <WhoItsFor />

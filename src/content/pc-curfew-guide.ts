@@ -15,7 +15,7 @@ export const pcCurfewGuide = {
   before: [
     'Pick a time when you can finish work and save open files. SleepGuardian forces a shutdown at curfew, so unsaved work can be lost.',
     'Check the resulting wake time before confirming a schedule. SleepGuardian supports a 7 or 8 hour window and shows both 12-hour and 24-hour times in its confirmation.',
-    `Use ${siteConfig.supportedOS}. Administrator rights are needed to install the service and scheduled task.`,
+    `Use ${siteConfig.supportedOS}. Administrator rights are needed to install SleepGuardian.`,
   ],
   windows: {
     heading: 'Option 1: schedule a Windows shutdown',
@@ -34,11 +34,11 @@ export const pcCurfewGuide = {
   app: {
     heading: 'Option 2: enforce a curfew with SleepGuardian',
     introduction:
-      'Choose SleepGuardian when you want a bedtime shutdown followed by a lock until morning. The enforcement runs as a Windows service, while the dashboard manages your schedule and history.',
+      'Choose SleepGuardian when you want a bedtime shutdown followed by a lock until morning. Set your curfew in the dashboard, then let SleepGuardian handle the overnight routine.',
     steps: [
       {
         title: 'Install the published Windows build',
-        body: `Download ${siteConfig.fileName} and run it as Administrator. The installer sets up the service, boot guard and tray app. The current release is ${siteConfig.appVersion}.`,
+        body: 'Download the Windows installer and follow the prompts. Administrator rights are needed to complete setup.',
       },
       {
         title: 'Create and confirm your curfew',
@@ -59,7 +59,7 @@ export const pcCurfewGuide = {
     {
       feature: 'Shutdown at a chosen time',
       windows: 'A scheduled task runs the command.',
-      app: 'The Windows service enforces the curfew.',
+      app: 'SleepGuardian enforces the curfew.',
     },
     {
       feature: 'Turning the PC back on',
@@ -77,12 +77,12 @@ export const pcCurfewGuide = {
     {
       question: 'Can I change or remove an active curfew?',
       answer:
-        'SleepGuardian is a commitment device. Disabling a curfew is restricted until the streak target is met, and uninstalling is refused while a curfew or streak commitment remains active. Read the security model before setting your first schedule.',
+        'SleepGuardian is a commitment device. Changes and uninstalling are restricted while a commitment is active. Read the security model before setting your first schedule.',
     },
     {
       question: 'What if I need the computer during the night?',
       answer:
-        'There is an earned weekly grace hour once your streak target is at least seven days and the first night is recorded. It extends the curfew by one hour. It is not an unlimited override, so plan work that genuinely needs overnight access before committing.',
+        'A limited weekly grace hour may be available once you have built a streak. It extends that night’s curfew by one hour, so plan work that genuinely needs overnight access before committing.',
     },
     {
       question: 'Does SleepGuardian need an internet connection?',

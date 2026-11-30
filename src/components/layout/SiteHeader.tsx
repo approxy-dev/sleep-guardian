@@ -9,7 +9,7 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { primaryNav, sectionHref, sectionIds, siteConfig } from '@/config/site';
 import { cn } from '@/lib/cn';
 
-/** Sticky, slim navigation. Anchors land on the landing page from any route. */
+/** Floating navigation. Anchors land on the landing page from any route. */
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -32,13 +32,13 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-40 transition-colors duration-300',
-        scrolled ? 'sg-glass' : 'border-b border-transparent bg-transparent',
-      )}
-    >
-      <div className="sg-shell flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-3 z-40 px-3 sm:px-6">
+      <div
+        className={cn(
+          'sg-shell flex h-16 max-w-[72rem] items-center justify-between gap-4 rounded-full border border-sg-hairline bg-sg-bg/90 shadow-lg shadow-sg-night/10 backdrop-blur-xl transition-colors duration-300',
+          scrolled && 'sg-glass',
+        )}
+      >
         <Link
           href="/"
           className="flex items-center gap-2.5 rounded-full py-1 pr-2 text-sg-platinum"
@@ -83,7 +83,7 @@ export function SiteHeader() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="sg-glass border-t border-sg-hairline lg:hidden"
+        className="sg-glass fixed inset-x-3 bottom-3 top-20 z-50 overflow-y-auto rounded-3xl bg-sg-bg/95 shadow-xl shadow-sg-night/20 backdrop-blur-2xl lg:hidden"
       >
         <nav aria-label="Primary, mobile" className="sg-shell flex flex-col gap-1 py-4">
           {primaryNav.map((item) => (

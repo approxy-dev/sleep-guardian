@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Manrope, JetBrains_Mono } from 'next/font/google';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -12,14 +12,14 @@ import './globals.css';
  * Typography.
  *
  * The app uses Segoe UI and Consolas (MainWindow.xaml, CountdownOverlay.xaml).
- * Inter stands in for Segoe UI: the closest widely-loaded humanist grotesque
- * with a similar x-height, aperture and numeral set. JetBrains Mono stands in
- * for Consolas, which the app uses for the shutdown countdown digits.
+ * Manrope gives the marketing site a more distinctive display voice. The
+ * faithful app recreations keep the Windows UI typography. JetBrains Mono
+ * stays limited to countdown digits and other numeric product details.
  */
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-manrope',
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

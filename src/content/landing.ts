@@ -19,7 +19,6 @@ import {
   Quote,
   ShieldCheck,
 } from 'lucide-react';
-import { siteConfig } from '../config/site';
 
 export interface Step {
   readonly number: string;
@@ -30,9 +29,9 @@ export interface Step {
 }
 
 export const hero = {
-  eyebrow: 'SleepGuardian · A Windows bedtime app',
-  headline: ["Your PC won't let you", 'stay up.', "That's the point."],
-  lede: 'SleepGuardian sets a bedtime curfew for your Windows PC. It shuts your computer down on schedule and locks it until morning, with your sleep streaks stored locally.',
+  eyebrow: 'A Windows bedtime commitment device',
+  headline: ['Set a curfew.', 'Your PC holds the line.'],
+  lede: 'SleepGuardian shuts your Windows PC down at curfew and keeps it locked until morning, even after a restart.',
   primaryCta: 'Download for Windows',
   secondaryCta: 'See how it works',
   /** The countdown in the hero lock-overlay recreation. */
@@ -56,7 +55,7 @@ export const howItWorks: {
 } = {
   eyebrow: 'How it works',
   heading: 'How SleepGuardian enforces your PC curfew',
-  lede: 'You set the rule once. From then on the enforcement runs as a Windows service, not as an app you can close.',
+  lede: 'Set your curfew once. SleepGuardian keeps it in place while you are away from the screen.',
   steps: [
     {
       number: '01',
@@ -67,13 +66,13 @@ export const howItWorks: {
     {
       number: '02',
       title: 'It shuts down',
-      body: 'At curfew, a Windows service powers the machine off. No dialog to dismiss, no "remind me in ten minutes". The shutdown is forced, so unsaved work is your own problem to have sorted earlier.',
+      body: 'At curfew, your PC shuts down. Save your work beforehand so nothing important is left open.',
       visual: 'power',
     },
     {
       number: '03',
       title: 'It stays down',
-      body: 'Switch the PC back on inside the curfew window and it boots straight into a full-screen lock counting down to your wake time. The lock cannot be closed, minimised, or ended from Task Manager.',
+      body: 'If you turn the PC back on during curfew, SleepGuardian keeps it locked until your scheduled wake time.',
       visual: 'lock',
     },
     {
@@ -114,12 +113,12 @@ export const features: {
     {
       icon: AlarmClock,
       title: 'Earned weekly grace hour',
-      body: 'One extra hour, once a week, earned when your streak target is seven days or more and your first night is on record. Not a shrug at the rules — a reward for having followed them.',
+      body: 'A limited extra hour becomes available as you build a streak. It is a small, earned exception — not a standing exemption.',
     },
     {
       icon: BellRing,
       title: 'Advance warnings',
-      body: 'Tray notices at 30, 10, 5, 2 and 1 minutes out, then a full-screen countdown in the last minute. Its opacity is adjustable in Settings (30\u2013100%), and the final ten seconds are always fully opaque.',
+      body: 'SleepGuardian gives you advance notice before curfew, then a final on-screen countdown so you can save your work.',
     },
     {
       icon: CalendarDays,
@@ -129,17 +128,17 @@ export const features: {
     {
       icon: Flame,
       title: 'Streak tracking',
-      body: 'Targets of 5, 10, 20 or 30 consecutive nights, or a custom number, with a calendar heatmap and an event log of every shutdown, boot attempt and unlock.',
+      body: 'Choose a streak goal and follow your progress with a calendar and nightly history.',
     },
     {
       icon: KeyRound,
       title: 'Optional password',
-      body: 'Set one and schedule changes, the grace hour, and exit actions all ask for it. Skip it if you are the only person at the keyboard.',
+      body: 'Add a password for extra protection when changing your schedule or using available exceptions.',
     },
     {
       icon: ShieldCheck,
       title: 'Resilient by design',
-      body: 'Enforcement runs from a Windows service, backed by a per-minute watchdog. Closing the tray app, killing the process, or switching the service off does not end it — and if the service ever stops reporting, the lock says so rather than pretending nothing happened.',
+      body: 'Once you set a curfew, SleepGuardian keeps it active through the night without needing the dashboard open.',
     },
     {
       icon: Quote,
@@ -148,8 +147,8 @@ export const features: {
     },
     {
       icon: Lock,
-      title: 'Blocks the easy escapes',
-      body: 'During the lock, Task Manager and the Windows key shortcuts are disabled for your account, and your previous policy settings are restored the moment it lifts. Those writes usually need an elevated dashboard, and when they have not taken effect the lock names exactly which ones failed instead of implying the machine is sealed.',
+      title: 'A stronger bedtime boundary',
+      body: 'SleepGuardian is designed to make it harder to casually dismiss your curfew when you would rather keep going.',
     },
     {
       icon: Fingerprint,
@@ -178,8 +177,8 @@ export const graceHour = {
       body: 'The week starts on Monday. One pass per week, and it does not accumulate.',
     },
     {
-      label: 'A 7-day target — and a finished first night',
-      body: 'Eligibility takes two halves, both checked inside the service: the streak target you configured must be seven days or more, and a first compliant night must actually be on record. So the pass is never available on the day you first set a curfew — it appears from the second day onward — and a five-day target never unlocks it at all.',
+      label: 'Earned through your streak',
+      body: 'Build your streak and SleepGuardian will show when the weekly hour is available.',
     },
     {
       label: 'A night you use it on is neutral',
@@ -191,11 +190,11 @@ export const graceHour = {
     },
     {
       label: 'Usable from the lock screen',
-      body: 'You can spend it in the hour before curfew, or at any point while the lock is up. The unlock panel gives you 60 seconds to type, and the machine shuts down if you do not.',
+      body: 'When available, the pass can be used from SleepGuardian during the curfew period.',
     },
   ] as const,
   footnote:
-    'If no pass is available the lock does not dangle one in front of you — it says exactly why (target too small, first night not yet on record, or the weekly pass already spent), and the machine shuts down on the minute.',
+    'The weekly pass adds one hour to a curfew. It does not turn off your schedule or create an ongoing exception.',
 } as const;
 
 export const expectations = {
@@ -212,16 +211,16 @@ export const expectations = {
       body: 'That is the point of the product. It is built for the person who wanted the habit badly enough to install something, and who knows they will be tempted at midnight. If you are not ready to commit, do not set a schedule yet.',
     },
     {
-      title: 'Safe Mode does not skip it',
-      body: 'The service is registered to start in Safe Mode too, so booting into Safe Mode to get past the lock does not work.',
+      title: 'Built for consistent follow-through',
+      body: 'SleepGuardian is designed to make casual workarounds harder, while keeping your schedule and choices clear.',
     },
     {
-      title: 'A determined administrator can still get around it',
-      body: 'With physical access and administrative rights, any local software can be defeated. SleepGuardian closes the easy loopholes — the casual click, the borrowed account, the opportunistic malware. It does not attempt to be undefeatable, because nothing honestly can be.',
+      title: 'No local software is impossible to override',
+      body: 'SleepGuardian is a commitment device, not a security product. It makes casual changes harder, but cannot make a curfew impossible to override.',
     },
     {
       title: 'Uninstalling while a commitment is live is refused',
-      body: 'The installer checks with the app first, and declines while a curfew is still scheduled or a streak target is still set. If it cannot determine the state, it declines anyway.',
+      body: 'An active commitment has to be cleared before you can uninstall. Review your schedule and make sure you are ready before setting a curfew.',
     },
     {
       title: 'There is an emergency pass, and it is the intended way out',
@@ -278,12 +277,12 @@ export const faq: {
     {
       question: 'Can I turn it off if I change my mind?',
       answer:
-        'Not casually, and that is deliberate. A schedule cannot be quietly disabled or rewritten later, and uninstalling is refused while a curfew is still scheduled or a streak target is still set. To get out legitimately you disable the curfew from the dashboard — which is itself locked until the streak target is met, with the weekly grace hour as the intended escape. The full details are on the security page.',
+        'SleepGuardian is designed to make an active commitment harder to change on impulse. Review your schedule before confirming it, and use the in-app options if your plans change. The security page explains the product’s limits.',
     },
     {
       question: 'What if I genuinely need my PC during curfew?',
       answer:
-        'That is what the weekly grace hour is for: one extra hour, once a week, available once your streak target is seven days or more and your first night is on record. It extends the curfew by an hour; it does not lift enforcement.',
+        'A limited weekly grace hour may become available as you build a streak. It extends that night’s curfew by one hour without turning off your schedule.',
     },
     {
       question: 'Does it need a password?',
@@ -298,7 +297,7 @@ export const faq: {
     {
       question: 'Which Windows versions are supported?',
       answer:
-        'Windows 10 or later, 64-bit. The installer refuses anything older or 32-bit. Installing needs administrator rights, because it registers a Windows service and a scheduled task.',
+        'SleepGuardian supports Windows 10 or later, 64-bit. Administrator rights are needed to install it.',
     },
     {
       question: 'Does it collect my data, or need the internet?',
@@ -308,7 +307,7 @@ export const faq: {
     {
       question: 'How do I uninstall it?',
       answer:
-        'Uninstalling asks the app first, and is refused while any curfew is still on the calendar or a streak target is still set — the same rule as disabling. To proceed, disable the curfew from the dashboard. If the check cannot reach the app, uninstall is refused rather than assumed safe. If the product is genuinely wedged, the project ships a documented administrator override in its uninstall script.',
+        'Uninstalling is blocked while a commitment is active. Follow the in-app options to clear it before uninstalling.',
     },
   ],
 };
@@ -316,19 +315,19 @@ export const faq: {
 export const download = {
   eyebrow: 'Get SleepGuardian',
   heading: 'Ready to actually keep your bedtime?',
-  lede: 'One installer. It sets up the service, the boot guard and the tray app, then gets out of the way.',
+  lede: 'One installer gets you set up in a few steps, then SleepGuardian stays out of the way.',
   steps: [
     {
       title: 'Run the installer',
-      body: `${siteConfig.fileName}, installed as Administrator. Windows will ask you to confirm, because the app registers a service and a scheduled task.`,
+      body: 'Download the Windows installer and follow the prompts. Administrator rights are needed to complete setup.',
     },
     {
       title: 'Set your first curfew',
-      body: 'The dashboard opens with a 10 PM bedtime and a 7 hour window already filled in. Adjust, confirm, and the service picks it up within seconds.',
+      body: 'Choose your bedtime and sleep window, then review the schedule before confirming.',
     },
     {
       title: 'Close the dashboard',
-      body: 'SleepGuardian keeps running in the tray and as a Windows service. You do not need it open to work.',
+      body: 'Once your schedule is set, SleepGuardian keeps your curfew active in the background.',
     },
   ],
   /**
@@ -343,7 +342,7 @@ export const download = {
 export const contact = {
   eyebrow: 'Contact',
   heading: 'Questions or feedback?',
-  lede: 'Approxy reads every message. Bug reports with the log from C:\\ProgramData\\SleepGuardian are the most useful thing you can send.',
+  lede: 'Need a hand with SleepGuardian? Send a note and tell us what you expected and what happened.',
   emailLabel: 'Email Approxy',
   ctaLabel: 'approxy-dev@gmail.com',
   promise: [

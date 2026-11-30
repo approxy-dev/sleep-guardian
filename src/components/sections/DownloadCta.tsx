@@ -6,12 +6,6 @@ import { download } from '@/content/landing';
 import { downloadHref, requestBuildHref, sectionIds, siteConfig } from '@/config/site';
 
 export function DownloadCta() {
-  const facts: ReadonlyArray<{ label: string; value: string }> = [
-    siteConfig.appVersion ? { label: 'Version', value: String(siteConfig.appVersion) } : null,
-    siteConfig.fileSize ? { label: 'Download size', value: String(siteConfig.fileSize) } : null,
-    siteConfig.supportedOS ? { label: 'Requires', value: String(siteConfig.supportedOS) } : null,
-  ].filter((item): item is { label: string; value: string } => item !== null);
-
   return (
     <section
       id={sectionIds.download}
@@ -45,22 +39,12 @@ export function DownloadCta() {
                 <DownloadButton size="lg" fallbackHref={requestBuildHref}>
                   {downloadHref ? 'Download for Windows' : 'Ask for the build'}
                 </DownloadButton>
-                {siteConfig.fileName ? (
-                  <p className="font-mono text-sm text-sg-silver-soft">{siteConfig.fileName}</p>
-                ) : null}
               </div>
 
-              {facts.length > 0 ? (
-                <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
-                  {facts.map((fact) => (
-                    <div key={fact.label} className="flex items-baseline gap-2">
-                      <dt className="text-[0.6875rem] uppercase tracking-[0.16em] text-sg-silver-soft">
-                        {fact.label}
-                      </dt>
-                      <dd className="font-mono text-sm text-sg-platinum">{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+              {siteConfig.supportedOS ? (
+                <p className="mt-5 text-sm text-sg-silver-soft">
+                  For {siteConfig.supportedOS}
+                </p>
               ) : null}
 
               {!downloadHref ? (

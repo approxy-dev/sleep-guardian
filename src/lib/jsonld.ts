@@ -66,8 +66,6 @@ export function landingPageJsonLd() {
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: siteConfig.supportedOS,
         softwareRequirements: siteConfig.supportedOS,
-        softwareVersion: siteConfig.appVersion,
-        fileSize: siteConfig.fileSize,
         ...(siteConfig.downloadUrl ? { downloadUrl: siteConfig.downloadUrl } : {}),
         image: `${siteConfig.siteUrl}/brand/app-256.png`,
         url,
